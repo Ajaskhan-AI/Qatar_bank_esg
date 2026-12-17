@@ -7,6 +7,7 @@ import { CURRENT_MONTH_INDEX, DATA, REPORTING_YEAR, SECTORS, type Customer, type
 import { SEED_INCIDENTS, type IctIncident } from "@/data/ict";
 import { kriHistory } from "@/data/kriHistory";
 import { SEED_RISKS } from "@/data/risks";
+import { SEED_ENTRIES } from "@/data/seed";
 import {
   applyLiveLink,
   emissionsIntensity,
@@ -336,7 +337,7 @@ function computeCore(input: ModelInput) {
 
 let historyCache: Record<KriId, number[]> | null = null;
 function history(): Record<KriId, number[]> {
-  if (!historyCache) historyCache = kriHistory(computeCore({ ...DEFAULT_INPUT, entries: [] }).kriValues);
+  if (!historyCache) historyCache = kriHistory(computeCore({ ...DEFAULT_INPUT, entries: SEED_ENTRIES }).kriValues);
   return historyCache;
 }
 

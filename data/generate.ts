@@ -60,7 +60,9 @@ function makeSite(p: SitePlan, r: () => number): Site {
     { id: `${p.id}-M03`, siteId: p.id, type: "ups-it", label: "UPS / IT load", monthlyKWh: it },
     { id: `${p.id}-M04`, siteId: p.id, type: "lighting", label: "Lighting and small power", monthlyKWh: light },
   ];
-  const diesel = COOLING_SEASON.map(() => (p.monthlyDieselLitres > 0 ? roundTo(p.monthlyDieselLitres * between(r, 0.6, 1.5), 5) : 0));
+  // Branch generators draw from their own stream so they don't shift the rest of the seeded data.
+  const dr = p.type === "branch" ? rng([...p.id].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7)) : r;
+  const diesel = COOLING_SEASON.map(() => (p.monthlyDieselLitres > 0 ? roundTo(p.monthlyDieselLitres * between(dr, 0.6, 1.5), 5) : 0));
   meters.push({
     id: `${p.id}-G01`,
     siteId: p.id,
