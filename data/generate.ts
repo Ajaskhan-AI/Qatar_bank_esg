@@ -117,7 +117,8 @@ function makeSites(r: () => number): Site[] {
       annualKWh: roundTo(m2 * between(r, 360, 460), 100),
       hvacShare: 0.62,
       itShare: 0.08,
-      monthlyDieselLitres: 0,
+      // small standby generators, run for monthly tests
+      monthlyDieselLitres: 22,
       certifiedShare: 0,
       // Two branches each miss one monthly reading, to show gap handling
       gaps: i === 2 ? [7] : i === 8 ? [3] : [],

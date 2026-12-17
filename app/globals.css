@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/*
+ * Visual language (CLAUDE.md §9): measured data is solid brand blue, calculated data
+ * is light blue, estimated data is grey hatching. RAG colours always carry a text label.
+ */
+:root {
+  --brand: #004bbc;
+  --brand-strong: #003a92;
+  --brand-tint: #dce7f8;
+  --green: #0e8a5f;
+  --green-tint: #e2f3ea;
+  --calc: #8fb0e6;
+  --ink: #0b1f3a;
+  --ink-2: #34465e;
+  --ink-3: #5b6b82;
+  --bg: #f3f6fa;
+  --line: #dce3ec;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-tint: var(--brand-tint);
+  --color-green: var(--green);
+  --color-green-tint: var(--green-tint);
+  --color-calc: var(--calc);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-bg: var(--bg);
+  --color-line: var(--line);
+  --color-est: #98a3b8;
+  --color-amber: #d98e04;
+  --color-amber-text: #8a5a00;
+  --color-amber-tint: #fdf3df;
+  --color-red: #c62828;
+  --color-red-tint: #fbe7e7;
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Estimated data: diagonal hatching */
+.hatch {
+  background-color: #eef1f6;
+  background-image: repeating-linear-gradient(135deg, var(--color-est) 0 1.5px, transparent 1.5px 5px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@keyframes row-flash {
+  0% { background-color: rgba(14, 138, 95, 0.22); }
+  100% { background-color: transparent; }
+}
+.row-flash {
+  animation: row-flash 2.2s ease-out;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  main { padding: 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
